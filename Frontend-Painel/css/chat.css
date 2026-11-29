@@ -1,0 +1,41 @@
+/* Assistente do veículo (botão flutuante + painel) */
+/* botão flutuante do assistente (canto inferior direito) */
+.gc-fab{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:90;width:58px;height:58px;border:0;border-radius:50%;background:#FF6B1A;color:#0F172A;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #0F172A40}
+.gc-fab:hover{background:#FF8240}
+.gc-fab:focus-visible,.gc-send:focus-visible,.gc-chip:focus-visible,.gc-x:focus-visible{outline:3px solid #FFD2B8;outline-offset:2px}
+/* painel da conversa */
+.gc-panel{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 70px);z-index:95;width:380px;max-width:calc(100vw - 24px);height:min(580px,calc(100dvh - 110px));display:flex;flex-direction:column;background:#fff;border:1px solid #E2E8F0;border-radius:20px;overflow:hidden;box-shadow:0 16px 48px #0F172A40;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.gc-panel[hidden]{display:none}
+/* cabeçalho do painel */
+.gc-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0F172A;color:#fff}
+.gc-head div{flex:1;min-width:0}.gc-head strong{display:block;font:700 16px "Space Grotesk",Inter,sans-serif}
+.gc-head span{display:block;font-size:12px;color:#CBD5E1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-x{border:0;background:transparent;color:#fff;font-size:13px;cursor:pointer;padding:6px 8px;border-radius:8px}
+.gc-x:hover{background:#1E293B}
+/* área das mensagens (rola sozinha) */
+.gc-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#F6F7F9}
+/* balões de mensagem: azul = usuário, branco = assistente */
+.gc-m{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.gc-m.user{align-self:flex-end;background:#0F172A;color:#fff;border-bottom-right-radius:4px}
+.gc-m.bot{align-self:flex-start;background:#fff;color:#0F172A;border:1px solid #E2E8F0;border-bottom-left-radius:4px}
+.gc-m.err{background:#FEE2E2;border-color:#FEE2E2;color:#991B1B}
+.gc-src{margin-top:8px;padding-top:8px;border-top:1px solid #E2E8F0;font-size:12px;color:#475569}
+.gc-src a{color:#C2410C;margin-left:6px}
+/* botões de sugestão */
+.gc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.gc-chip{border:1.5px solid #CBD5E1;background:#fff;color:#0F172A;border-radius:999px;padding:7px 12px;font:13px Inter,sans-serif;cursor:pointer}
+.gc-chip:hover{border-color:#0F172A}
+/* campo de digitar + botão enviar */
+.gc-form{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #E2E8F0;background:#fff}
+.gc-form input{flex:1;min-width:0;height:44px;border:1.5px solid #CBD5E1;border-radius:12px;padding:0 12px;font:14px Inter,sans-serif;color:#0F172A}
+.gc-form input:focus{outline:3px solid #FFD2B8;border-color:#FF6B1A}
+.gc-send{width:44px;height:44px;border:0;border-radius:12px;background:#0F172A;color:#fff;cursor:pointer;display:grid;place-items:center}
+.gc-send:disabled{opacity:.5;cursor:wait}
+.gc-note{padding:0 14px 10px;font-size:11px;color:#64748B;background:#fff}
+/* animação dos três pontinhos de "digitando" */
+.gc-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#94A3B8;animation:gc-b 1s infinite}
+.gc-dots span:nth-child(2){animation-delay:.15s}.gc-dots span:nth-child(3){animation-delay:.3s}
+@keyframes gc-b{0%,80%,100%{opacity:.3}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.gc-dots span{animation:none}}
+/* no celular o painel ocupa a tela toda */
+@media(max-width:480px){.gc-panel{inset:0;width:auto;max-width:none;height:auto;border-radius:0;border:0}}

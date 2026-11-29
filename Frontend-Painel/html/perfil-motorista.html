@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Perfil do motorista | garagem.</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/perfil-motorista.css">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#0F172A"><link rel="icon" href="../icons/icon.svg" type="image/svg+xml"><link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="garagem."><link rel="stylesheet" href="../css/chat.css"></head>
+
+<body>
+    <div class="app">
+        <!-- Menu lateral: no celular vira uma gaveta aberta pelo botão ☰ (js/menu.js) -->
+<aside class="sidebar">
+            <div class="brand"><svg class="logo" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 28 L32 8 L56 28 V56 H8 Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/><line x1="18" y1="34" x2="46" y2="34" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><line x1="18" y1="42" x2="46" y2="42" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="50" r="3.2" fill="#FF6B1A"/><circle cx="42" cy="50" r="3.2" fill="#FF6B1A"/></svg><span>garagem<b>.</b></span></div>
+            <div class="vehicle-card">
+                <div class="vehicle-name"></div>
+                <div class="vehicle-plate"></div>
+            </div>
+            <nav class="nav">
+                <span class="nav-label">Veículo</span>
+                <a class="nav-item" href="visao-geral.html">Visão geral</a>
+                <a class="nav-item active" href="perfil-motorista.html">Perfil do motorista</a>
+                <a class="nav-item" href="meu-carro.html">Meu carro</a>
+                <a class="nav-item" href="manutencoes.html">Manutenções</a>
+                <a class="nav-item" href="impostos.html">Impostos</a>
+                <a class="nav-item" href="sinistros.html">Sinistros</a>
+                <a class="nav-item" href="relatorios.html">Relatórios</a>
+                <span class="nav-divider"></span>
+                <span class="nav-label">Conta</span>
+                <a class="nav-item" href="planos.html">Planos</a><a class="nav-item" href="admin.html" data-admin hidden>Admin</a><a class="nav-item" href="#" data-instalar hidden>Instalar app</a><a class="nav-item" href="#" data-sair>Sair</a>
+            </nav>
+        </aside>
+        <!-- Área principal -->
+<main class="main">
+            <!-- Barra do topo: saudação e notificações -->
+<header class="topbar">
+                <div>
+                    <div class="greeting">Olá,</div>
+                    <div class="greeting-name"></div>
+                </div><span class="notification">Notificações</span>
+            </header>
+            <!-- Conteúdo da tela -->
+<div class="content">
+                <section class="page">
+                    <header class="page-head">
+                        <h1>Perfil do motorista</h1>
+                        <p>Seus dados pessoais. O e-mail não pode ser alterado por aqui.</p>
+                    </header>
+                    <article class="card">
+                        <form class="form-grid"><label class="field"><span class="field-label">Nome
+                                    completo</span><input></label><label class="field"><span
+                                    class="field-label">E-mail</span><input type="email"
+                                    disabled></label><label class="field"><span class="field-label">CPF</span><input
+                                    ></label><label class="field"><span class="field-label">CNH
+                                    <span class="small">(opcional)</span></span><input
+                                    placeholder="Número da CNH"></label><label class="field"><span
+                                    class="field-label">Telefone</span><input type="tel"
+                                    ></label><label class="field"><span
+                                    class="field-label">Endereço</span><input></label>
+                            <div class="form-actions"><button class="button" type="submit">Salvar alterações</button></div>
+                        </form>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+<!-- Scripts: config (endereço da API) -> menu -> funções comuns (app.js) -> código desta tela -> PWA -> chat -->
+<script src="../js/config.js"></script><script src="../js/menu.js"></script><script src="../js/app.js"></script><script src="../js/perfil-motorista.js"></script><script src="../js/pwa.js"></script><script src="../js/chat.js"></script></body>
+
+</html>

@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap");
+/* Estilos comuns a TODAS as telas do painel. Aqui ficam as cores e medidas (variáveis) da marca. */
+/* garagem. — tokens */
+/* variáveis: --ink = azul-marinho da marca, --orange = laranja dos detalhes, --g### = tons de cinza, --r = arredondamento */
+:root{--ink:#0F172A;--ink2:#1E293B;--orange:#FF6B1A;--orange-text:#C2410C;--g700:#334155;--g600:#475569;--g500:#64748B;--g300:#CBD5E1;--g200:#E2E8F0;--bg:#F6F7F9;--white:#fff;--r:12px;--head:"Space Grotesk",Inter,Arial,sans-serif;--body:Inter,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:var(--body);color:var(--ink);background:var(--bg);font-synthesis:none}
+body{margin:0;min-width:320px}
+h1,h2,h3{font-family:var(--head)}
+a{color:var(--orange-text)}
+:focus-visible{outline:3px solid #FFD2B8;outline-offset:2px}
+/* estrutura da página: menu lateral + área principal lado a lado */
+.app{min-height:100vh;display:flex}
+/* sidebar */
+.sidebar{width:224px;flex:none;position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;background:var(--ink);color:#fff;padding:max(24px,env(safe-area-inset-top)) 16px 24px;display:flex;flex-direction:column;gap:18px}
+/* logomarca no topo do menu */
+.brand{display:flex;align-items:center;gap:10px;font:700 24px var(--head);letter-spacing:-1px;padding:0 6px;color:#fff}
+.brand b{color:var(--orange);font-weight:700}
+/* cartãozinho do veículo selecionado (clicável pra trocar de carro) */
+.vehicle-card{background:var(--ink2);border-radius:var(--r);padding:12px 14px}
+.vehicle-name{font-size:14px;font-weight:600}
+.vehicle-plate{font-size:12px;color:#94A3B8;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav-label{font-size:11px;text-transform:uppercase;color:#94A3B8;letter-spacing:1px;padding:12px 10px 5px}
+/* itens do menu; o ativo fica laranja */
+.nav-item{display:block;text-decoration:none;color:var(--g300);padding:10px 12px;border-radius:10px;font-size:14px}
+.nav-item:hover{background:var(--ink2);color:#fff}
+.nav-item.active{background:var(--orange);color:var(--ink);font-weight:600}
+.nav-divider{height:1px;background:var(--ink2);margin:6px 4px}
+/* layout */
+.main{flex:1;min-width:0}
+/* barra do topo (botão ☰, saudação e notificações) */
+.topbar{display:flex;align-items:center;gap:12px;padding:20px 40px 0}
+.topbar .notification{margin-left:auto}
+.menu-btn{flex:none;width:42px;height:42px;display:grid;place-items:center;border:1.5px solid var(--g200);border-radius:12px;background:var(--white);color:var(--ink);cursor:pointer}
+.menu-btn:hover{border-color:var(--ink)}
+.menu-fundo{display:none}
+.greeting{font-size:12px;color:var(--g500)}
+.greeting-name{font:700 22px var(--head);letter-spacing:-.5px}
+.notification{color:var(--g600);font-size:13px;background:var(--white);border:1px solid var(--g200);border-radius:999px;padding:8px 14px}
+.content{padding:24px 40px 48px;overflow-x:auto}
+/* container do conteúdo de cada tela, com largura máxima */
+.page{display:flex;flex-direction:column;gap:18px;max-width:1100px;margin:0 auto}
+.page-head h1,.page-head-row h1{font-size:28px;line-height:1.15;letter-spacing:-1px;margin:0 0 6px}
+.page-head p,.page-head-row p{font-size:14px;color:var(--g600);margin:0;line-height:1.5}
+.page-head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+/* grades de cards (2 e 3 colunas; no celular viram 1) */
+.grid-2,.grid-3{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* cards */
+/* cards brancos usados em todas as telas */
+.card,.plan-card{background:var(--white);border:1px solid var(--g200);border-radius:16px;padding:20px 22px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.card-head h2,.card-head h3{font:500 13px var(--body);color:var(--g600);margin:0}
+.card p{line-height:1.55}
+.stat{font:700 28px var(--head);letter-spacing:-1px}
+.stat-row{display:flex;align-items:center;gap:9px}
+.muted{color:var(--g500);font-size:13px}
+.small{font-size:12px;color:var(--g500)}
+/* selos coloridos de status (ok, atenção, erro) */
+.badge{display:inline-block;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-amber{background:#FFEDD5;color:#9A3412}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-teal{background:#DCFCE7;color:#166534}
+.badge-neutral{background:var(--g200);color:var(--g700)}
+/* barra de progresso do óleo e da correia */
+.progress-track{height:8px;border-radius:8px;background:var(--g200);overflow:hidden}
+.progress-fill{height:100%;background:var(--orange);border-radius:8px}
+.progress-fill.teal{background:var(--ink)}
+.kv-list{display:flex;flex-direction:column;gap:8px;margin-top:15px}
+.kv-list>div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--g200);padding-top:8px;font-size:13px}
+.kv-list>div:first-child{border:0;padding-top:0}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.doc-grid span{display:block}
+.doc-grid p{font-size:14px;margin:3px 0 0;font-weight:500}
+/* tables */
+/* tabelas rolam na horizontal em telas pequenas */
+.table-wrap{width:100%;overflow-x:auto}
+.table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.table th{text-align:left;color:var(--g500);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;border-bottom:1px solid var(--g200);white-space:nowrap}
+.table td{padding:12px 10px;border-bottom:1px solid #F1F5F9}
+.table tr:last-child td{border-bottom:0}
+/* notices & upload */
+/* caixas de aviso */
+.notice{border-radius:var(--r);padding:11px 14px;font-size:13px;line-height:1.5}
+.notice-amber{background:#FFF1E6;color:#9A3412}
+.notice-red{background:#FEE2E2;color:#991B1B}
+.upload-box{display:flex;align-items:center;gap:10px;padding:16px;border:1.5px dashed var(--g300);border-radius:var(--r);color:var(--g600);font-size:13px}
+.upload-box:hover{border-color:var(--orange);background:#FFF8F3}
+/* buttons & forms */
+/* botões */
+.button{display:inline-block;background:var(--ink);color:#fff;border:0;border-radius:var(--r);padding:11px 18px;font:600 14px var(--body);text-decoration:none}
+.button:hover{background:var(--ink2)}
+.button.secondary{background:var(--white);color:var(--ink);border:1.5px solid var(--g300)}
+.button.secondary:hover{border-color:var(--ink)}
+/* formulários e campos */
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.field-label{font-weight:500;color:var(--g700)}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1.5px solid var(--g300);border-radius:var(--r);padding:10px 12px;font:14px var(--body);background:var(--white);color:var(--ink)}
+.field textarea{resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #FFD2B8;border-color:var(--orange)}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;align-items:center;grid-column:1/-1;margin-top:4px}
+.empty-state{text-align:center;padding:44px 16px;color:var(--g500)}
+.filters-row{display:flex;gap:16px;flex-wrap:wrap}
+.filters-row .field{min-width:180px}
+/* plans */
+/* tela de planos */
+.plans-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.plan-card{display:flex;flex-direction:column;gap:12px}
+.plan-card h2{font-size:18px;margin:0}
+.plan-price{font:700 22px var(--head);letter-spacing:-.5px}
+.plan-card ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:13px;flex:1}
+.plan-card li:before{content:"✓";color:var(--orange-text);font-weight:700;margin-right:7px}
+.plan-active{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+/* chart */
+/* gráfico de barras simples (feito só com divs) */
+.chart{height:220px;display:flex;align-items:flex-end;gap:14px;padding:18px 12px 28px;border-bottom:1px solid var(--g300)}
+.chart-col{height:100%;flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;font-size:11px;color:var(--g600)}
+.chart-bar{width:min(42px,70%);background:var(--ink);border-radius:6px 6px 0 0;min-height:5px}
+.chart-bar:last-child,.chart-col:last-child .chart-bar{background:var(--orange)}
+.chart-value{font-size:10px;color:var(--g600)}
+.check-line{display:flex;align-items:center;gap:8px;font-size:13px}
+/* ---- responsivo ---- */
+/* computador: botão ☰ recolhe o menu */
+/* computador: o botão ☰ recolhe o menu lateral */
+body.menu-recolhido .sidebar{display:none}
+/* tablet e celular: menu vira gaveta que abre por cima do conteúdo */
+@media(max-width:1000px){
+.sidebar{position:fixed;inset:0 auto 0 0;z-index:100;width:min(290px,86vw);height:100dvh;transform:translateX(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s;box-shadow:0 0 40px #0F172A66}
+body.menu-aberto .sidebar{transform:none;visibility:visible;transition:transform .22s ease}
+body.menu-aberto{overflow:hidden}
+body.menu-aberto .menu-fundo{display:block;position:fixed;inset:0;z-index:99;background:#0F172A99}
+.app{display:block}
+.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.content,.topbar{padding-left:24px;padding-right:24px}
+.topbar{padding-top:max(16px,env(safe-area-inset-top))}
+}
+@media(max-width:760px){
+.topbar{padding:max(12px,env(safe-area-inset-top)) 14px 0;gap:10px}
+.greeting-name{font-size:18px}
+.notification{padding:7px 11px;font-size:12px}
+.content{padding:16px 14px 88px}
+.grid-2,.grid-3{grid-template-columns:1fr}
+.page-head h1,.page-head-row h1{font-size:24px}
+.plans-grid{grid-template-columns:1fr 1fr}
+.form-grid{grid-template-columns:1fr}
+.form-actions{grid-column:1}
+.doc-grid{gap:12px}
+.filters-row .field{min-width:140px;flex:1}
+.page-head-row .button{width:100%;text-align:center}
+}
+@media(max-width:430px){.plans-grid{grid-template-columns:1fr}.card{padding:16px}.page{gap:14px}.stat{font-size:24px}.greeting{display:none}}
+@media(prefers-reduced-motion:reduce){.sidebar{transition:none}}

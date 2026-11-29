@@ -1,0 +1,7 @@
+/* Tela: Admin (métricas e configurações) */
+#grafico{gap:4px;padding:18px 4px 28px}
+#grafico .chart-col{font-size:9px}
+#kpis .stat{display:block}
+.adm-sub{font-size:12px;color:var(--g500);margin-top:4px}
+#usuarios,#pagamentos{min-width:520px}
+@media(max-width:760px){#grafico .chart-col:nth-child(even) span:last-child{visibility:hidden}}
