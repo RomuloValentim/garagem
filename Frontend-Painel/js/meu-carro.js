@@ -6,9 +6,9 @@ function abrir(v){
   // monto o objeto que vai pra API só com os campos preenchidos (ano e km viram número)
   const b={};CAMPOS.forEach(([,n])=>{const x=String(fd.get(n)).trim();if(x!=='')b[n]=['ano_modelo','km_atual'].includes(n)?+x:x});
   // valida a placa antes de enviar: aceita antiga (ABC1234) e Mercosul (ABC1D23)
-  if(b.placa&&!/^[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}$/.test(b.placa)){toast('Placa em formato inválido',1);throw 0}
+  if(b.placa&&!/^[A-Za-z]{3}-?\d[A-Za-z0-9]\d{2}$/.test(b.placa))throw new Error('Placa em formato inválido')
   // RENAVAM só números, com 9 a 11 dígitos
-  if(b.renavam&&!/^\d{9,11}$/.test(b.renavam)){toast('RENAVAM em formato inválido',1);throw 0}
+  if(b.renavam&&!/^\d{9,11}$/.test(b.renavam))throw new Error('RENAVAM em formato inválido')
   // edição = PUT /veiculos/<id>; cadastro = POST /veiculos
   const r=await api('/veiculos'+(v?'/'+v.id:''),{method:v?'PUT':'POST',body:b});
   // se for o primeiro carro, já deixo ele como o selecionado e recarrego a tela

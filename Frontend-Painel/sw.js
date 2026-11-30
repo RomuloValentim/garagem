@@ -4,7 +4,7 @@
    - NUNCA guarda dados da API (veículos, manutenções, perfil...), pra não mostrar informação velha.
    Se adicionar ou remover arquivos, aumente o número da VERSION pra limpar o cache antigo.
    ===================================================================== */
-const VERSION = 'garagem-v7-20261130';
+const VERSION = 'garagem-v8-20261130';
 
 // arquivos baixados logo na instalação (o "esqueleto" do app)
 const SHELL = [
