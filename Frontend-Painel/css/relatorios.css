@@ -1,2 +1,2 @@
 /* Tela: Relatórios */
-.filters-row input{min-width:0}.chart{min-height:220px}
+.filters-row,.filters-row .field{min-width:0;max-width:100%}.filters-row input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}.chart{min-height:220px}
