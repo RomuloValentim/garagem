@@ -21,6 +21,20 @@ verdade — o link/token aparece no log do servidor.
 - No Google Cloud, habilite a Gmail API, configure o consentimento OAuth e autorize o escopo `https://www.googleapis.com/auth/gmail.send` para obter um refresh token. Mantenha ID, segredo e token somente nas variáveis de ambiente do servidor; nunca os coloque no frontend ou no Git.
 - O fluxo de produção não usa `MAIL_PASSWORD`, `RESEND_API_KEY` ou `MAIL_FROM`.
 
+## Deploy no Render
+
+O backend fica na pasta `api`. Se o **Root Directory** do serviço for `api`, use:
+
+- Build Command: `pip install -r requirements.txt`
+- Start Command: `gunicorn app:app --bind 0.0.0.0:$PORT`
+
+Se o **Root Directory** ficar vazio (raiz do repositório), use:
+
+- Build Command: `pip install -r api/requirements.txt`
+- Start Command: `gunicorn --chdir api app:app --bind 0.0.0.0:$PORT`
+
+O comando `gunicorn` inicia o servidor e deve ficar em **Start Command**, não em **Build Command**.
+
 ## Arquitetura
 
 ```
