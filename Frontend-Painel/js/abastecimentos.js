@@ -3,7 +3,7 @@ async function carregarAbastecimentos() {
   if (!response) return;
   const rows = response.abastecimentos || [];
   $('#abastecimentos tbody').innerHTML = rows.length
-    ? rows.map(item => `<tr><td>${fdate(item.data_abastecimento)}</td><td>${num(item.quantidade_litros)} L</td><td>${item.tipo_combustivel === 'alcool' ? 'Álcool' : 'Gasolina'}</td><td>${brl(item.valor)}</td></tr>`).join('')
+    ? rows.map(item => `<tr><td data-label="Data">${fdate(item.data_abastecimento)}</td><td data-label="Quantidade">${num(item.quantidade_litros)} L</td><td data-label="Combustível">${item.tipo_combustivel === 'alcool' ? 'Álcool' : 'Gasolina'}</td><td data-label="Valor">${brl(item.valor)}</td></tr>`).join('')
     : '<tr><td colspan="4">Nenhum abastecimento registrado.</td></tr>';
 }
 

@@ -87,11 +87,11 @@ boot(async () => {
 
   /* ---- tabelas ---- */
   $('#usuarios tbody').innerHTML = d.usuarios.map(x =>
-    `<tr><td>${esc(x.nome)}</td><td>${esc(x.email)}${x.verificado ? '' : ' <span class="badge badge-neutral">não verificado</span>'}</td><td>${esc(NOME_PLANO[x.plano] || x.plano)}</td><td>${num(x.veiculos)}</td><td>${fdate(x.criado_em)}</td></tr>`
+    `<tr><td data-label="Nome">${esc(x.nome)}</td><td data-label="E-mail">${esc(x.email)}${x.verificado ? '' : ' <span class="badge badge-neutral">não verificado</span>'}</td><td data-label="Plano">${esc(NOME_PLANO[x.plano] || x.plano)}</td><td data-label="Veículos">${num(x.veiculos)}</td><td data-label="Cadastro">${fdate(x.criado_em)}</td></tr>`
   ).join('') || '<tr><td colspan="5" class="muted">Nenhum usuário ainda.</td></tr>';
 
   $('#pagamentos tbody').innerHTML = d.pagamentos.map(x => {
     const [texto, cor] = STATUS_PAGAMENTO[x.status] || [x.status, 'neutral'];
-    return `<tr><td>${esc(x.usuario)}</td><td>${esc(NOME_PLANO[x.plano] || x.plano)}</td><td>${brl(x.valor)}</td><td><span class="badge badge-${cor}">${esc(texto)}</span></td><td>${fdate(x.criado_em)}</td></tr>`;
+    return `<tr><td data-label="Usuário">${esc(x.usuario)}</td><td data-label="Plano">${esc(NOME_PLANO[x.plano] || x.plano)}</td><td data-label="Valor">${brl(x.valor)}</td><td data-label="Status"><span class="badge badge-${cor}">${esc(texto)}</span></td><td data-label="Data">${fdate(x.criado_em)}</td></tr>`;
   }).join('') || '<tr><td colspan="5" class="muted">Nenhum pagamento ainda.</td></tr>';
 });

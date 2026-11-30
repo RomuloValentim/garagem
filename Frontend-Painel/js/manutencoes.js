@@ -105,11 +105,11 @@ async function load() {
         m.oleo_tipo,
         m.programada_tipo === 'oleo' ? `Filtros trocados: ${filtros.length ? filtros.join(', ') : 'nenhum informado'}` : null,
       ].filter(Boolean).map(value => `<div class="muted">${esc(value)}</div>`).join('');
-      return `<tr><td>${fdate(m.data_manutencao)}</td><td>${esc(m.tipo_manutencao)}${detalhes}</td><td>${num(m.km_manutencao)} km</td><td>${esc(local || '—')}</td><td>${brl(m.valor)}</td><td>${m.periodicidade_km ? `${num(m.periodicidade_km)} km · próxima em ${prox}` : 'Não informada'}</td><td><button class="button secondary" data-programada-ed="${m.id}">Editar</button></td></tr>`;
+      return `<tr><td data-label="Data">${fdate(m.data_manutencao)}</td><td data-label="Serviço">${esc(m.tipo_manutencao)}${detalhes}</td><td data-label="Km">${num(m.km_manutencao)} km</td><td data-label="Oficina / compra">${esc(local || '—')}</td><td data-label="Valor">${brl(m.valor)}</td><td data-label="Periodicidade / próxima">${m.periodicidade_km ? `${num(m.periodicidade_km)} km · próxima em ${prox}` : 'Não informada'}</td><td data-label=""><button class="button secondary" data-programada-ed="${m.id}">Editar</button></td></tr>`;
     }).join('')
     : '<tr><td colspan="7">Nenhuma manutenção programada registrada.</td></tr>';
   $('#outras tbody').innerHTML = outras.length
-    ? outras.map(m => `<tr><td>${fdate(m.data_manutencao)}</td><td>${esc(m.tipo_manutencao)}</td><td>${esc(m.oficina || '—')}</td><td>${num(m.km_manutencao)} km</td><td>${brl(m.valor)}</td><td>${m.garantia_dias ? `${m.garantia_dias} dias` : '—'}</td><td><button class="button secondary" data-outra-ed="${m.id}">Editar</button> <button class="button secondary" data-del="${m.id}">Excluir</button></td></tr>`).join('')
+    ? outras.map(m => `<tr><td data-label="Data">${fdate(m.data_manutencao)}</td><td data-label="Serviço">${esc(m.tipo_manutencao)}</td><td data-label="Oficina">${esc(m.oficina || '—')}</td><td data-label="Km">${num(m.km_manutencao)} km</td><td data-label="Valor">${brl(m.valor)}</td><td data-label="Garantia">${m.garantia_dias ? `${m.garantia_dias} dias` : '—'}</td><td data-label=""><button class="button secondary" data-outra-ed="${m.id}">Editar</button> <button class="button secondary" data-del="${m.id}">Excluir</button></td></tr>`).join('')
     : '<tr><td colspan="7">Nenhuma outra manutenção registrada.</td></tr>';
 }
 

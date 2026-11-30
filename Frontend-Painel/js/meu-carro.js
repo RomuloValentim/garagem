@@ -11,8 +11,8 @@ function abrir(v){
   if(b.renavam&&!/^\d{9,11}$/.test(b.renavam))throw new Error('RENAVAM em formato inválido')
   // edição = PUT /veiculos/<id>; cadastro = POST /veiculos
   const r=await api('/veiculos'+(v?'/'+v.id:''),{method:v?'PUT':'POST',body:b});
-  // se for o primeiro carro, já deixo ele como o selecionado e recarrego a tela
-  if(r){const nid=r.veiculo?.id??r.id;if(!v&&nid)localStorage.setItem('veiculoId',nid);location.reload()}})}
+  // ao cadastrar, seleciono o veículo e volto à lista sem manter ?novo=1
+  if(r){const nid=r.veiculo?.id??r.id;if(!v&&nid)localStorage.setItem('veiculoId',nid);location.href='meu-carro.html'}})}
 // antes de abrir o formulário, confiro se o plano ainda permite mais um veículo
 async function adicionar(){
  const s=await api('/planos/status').catch(()=>null);
@@ -30,7 +30,7 @@ boot(async()=>{
  // tabela com todos os veículos do usuário
  const tb=$('#veiculos tbody');
  // uma linha por veículo, com botões Selecionar e Editar
- if(list.length){tb.innerHTML=list.map(v=>`<tr><td>${esc(vname(v))}</td><td>${esc(v.placa)}</td><td>${num(v.km_atual)}</td><td>${String(v.id)===vid()?'Selecionado':`<span class="button secondary" data-sel="${v.id}">Selecionar</span>`} <span class="button secondary" data-ed="${v.id}">Editar</span></td></tr>`).join('')}
+ if(list.length){tb.innerHTML=list.map(v=>`<tr><td data-label="Veículo">${esc(vname(v))}</td><td data-label="Placa">${esc(v.placa)}</td><td data-label="Km atual">${num(v.km_atual)}</td><td data-label="">${String(v.id)===vid()?'Selecionado':`<span class="button secondary" data-sel="${v.id}">Selecionar</span>`} <span class="button secondary" data-ed="${v.id}">Editar</span></td></tr>`).join('')}
  // clique nos botões da tabela: selecionar troca o carro ativo, editar abre o formulário
  tb.onclick=e=>{const s=e.target.dataset.sel,d=e.target.dataset.ed;
   if(s){localStorage.setItem('veiculoId',s);location.reload()}
