@@ -10,6 +10,7 @@ from database import db
 from database.migrations import atualizar_esquema_existente
 from utils import mail
 from config import DesenvolvimentoConfig, ProducaoConfig
+from services.auth_service import token_de_usuario_sem_email_confirmado
 from services.notificacao_service import iniciar_agendador_lembrete
 from routes import (
     auth_bp, veiculo_bp, manutencao_bp, perfil_bp, plano_bp,
@@ -31,7 +32,17 @@ def create_app():
     # liga as extensões na aplicação
     db.init_app(app)
     mail.init_app(app)
-    JWTManager(app)
+    jwt = JWTManager(app)
+
+    # O token também passa por esta checagem, inclusive se foi emitido antes da mudança.
+    @jwt.token_in_blocklist_loader
+    def bloquear_token_sem_email_confirmado(jwt_header, jwt_payload):
+        return token_de_usuario_sem_email_confirmado(jwt_payload)
+
+    @jwt.revoked_token_loader
+    def token_revogado(jwt_header, jwt_payload):
+        return jsonify({"error": "Confirme seu e-mail antes de entrar"}), 401
+
     CORS(app, origins=app.config["CORS_ORIGINS"])
 
     # garante que a pasta de uploads existe

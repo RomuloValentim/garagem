@@ -38,6 +38,10 @@ def autenticar_usuario(email, senha):
     if not usuario.ativo:
         return {"error": "Essa conta está desativada"}, 403
 
+    # Só libero o acesso depois que a pessoa confirma o e-mail.
+    if not usuario.verificado:
+        return {"error": "Confirme seu e-mail antes de entrar"}, 403
+
     # o token guarda só o id do usuário (como texto); o front manda ele em cada requisição
     token = create_access_token(identity=str(usuario.id))
 
@@ -51,6 +55,17 @@ def autenticar_usuario(email, senha):
             "verificado": usuario.verificado,
         },
     }, 200
+
+
+# Tokens antigos também são conferidos, para ninguém continuar usando a conta sem confirmar o e-mail.
+def token_de_usuario_sem_email_confirmado(jwt_payload):
+    try:
+        usuario_id = int(jwt_payload["sub"])
+    except (KeyError, TypeError, ValueError):
+        return True
+
+    usuario = db.session.get(Usuario, usuario_id)
+    return usuario is None or not usuario.verificado
 
 
 # o link do e-mail traz um token assinado; se for válido, marco o usuário como verificado
