@@ -1,3 +1,8 @@
 [build]
   base = "Frontend-Painel/"
   publish = "."
+
+[[redirects]]
+  from = "/"
+  to = "/templates/login/"
+  status = 302
