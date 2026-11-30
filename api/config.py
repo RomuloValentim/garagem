@@ -13,8 +13,13 @@ def _lista(valor, padrao=()):
 
 
 def _url_banco(url):
-    # alguns provedores entregam "postgres://", mas o SQLAlchemy 2 só aceita "postgresql://"
-    return url.replace("postgres://", "postgresql://", 1) if url else url
+    # O SQLAlchemy precisa do driver psycopg indicado na URL do PostgreSQL.
+    if not url:
+        return url
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
 
 
 class Config:
