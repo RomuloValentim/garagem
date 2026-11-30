@@ -27,15 +27,17 @@ class Config:
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")        # chave que assina o login (JWT)
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)       # depois de 1h o usuário precisa entrar de novo
 
-    # --- e-mail (SMTP, usado só em desenvolvimento) ---
+    # --- e-mail ---
     MAIL_SERVER = "smtp.gmail.com"
     MAIL_PORT = 587
     MAIL_USE_TLS = True
     MAIL_USERNAME = os.getenv("MAIL_USERNAME")
     MAIL_PASSWORD = os.getenv("MAIL_PASSWORD")
     MAIL_DEFAULT_SENDER = os.getenv("MAIL_USERNAME") or "no-reply@localhost"
-    MAIL_FROM = os.getenv("MAIL_FROM", "garagem. <onboarding@resend.dev>")
-    RESEND_API_KEY = os.getenv("RESEND_API_KEY")        # e-mail em produção
+    GMAIL_CLIENT_ID = os.getenv("GMAIL_CLIENT_ID")
+    GMAIL_CLIENT_SECRET = os.getenv("GMAIL_CLIENT_SECRET")
+    GMAIL_REFRESH_TOKEN = os.getenv("GMAIL_REFRESH_TOKEN")
+    GMAIL_SENDER = os.getenv("GMAIL_SENDER") or MAIL_USERNAME
 
     # --- assistente (Gemini). A chave fica só no servidor, nunca no front ---
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")

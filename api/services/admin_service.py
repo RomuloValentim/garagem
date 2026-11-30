@@ -103,7 +103,14 @@ def integracoes():
     cfg = current_app.config
     uri = str(cfg.get("SQLALCHEMY_DATABASE_URI") or "")
     if cfg["ENV"] == "production":
-        email = "Resend" if cfg.get("RESEND_API_KEY") else None
+        email = (
+            "Gmail API"
+            if cfg.get("GMAIL_CLIENT_ID")
+            and cfg.get("GMAIL_CLIENT_SECRET")
+            and cfg.get("GMAIL_REFRESH_TOKEN")
+            and cfg.get("GMAIL_SENDER")
+            else None
+        )
     else:
         email = "SMTP" if cfg.get("MAIL_USERNAME") and cfg.get("MAIL_PASSWORD") else "Log no console"
     return {

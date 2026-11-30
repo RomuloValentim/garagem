@@ -13,6 +13,14 @@ python app.py
 Sobe em `http://127.0.0.1:5000` com SQLite (arquivo `api/dev.db`, criado sozinho na primeira execução). A mesma porta entrega o front-end: abra `http://127.0.0.1:5000`. Em dev, e-mails não são enviados de
 verdade — o link/token aparece no log do servidor.
 
+## Envio de e-mail com Gmail
+
+- Em desenvolvimento, `MAIL_USERNAME` e `MAIL_PASSWORD` configuram SMTP do Gmail. Use uma Senha de app do Google, não a senha normal da conta. Sem SMTP, o e-mail de teste aparece no log.
+- Em produção (`ENV=production`), o backend envia pela Gmail API via HTTPS, sem SMTP. Isso permite o envio no Render Free, que bloqueia as portas SMTP comuns.
+- Configure no ambiente do backend: `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, `GMAIL_REFRESH_TOKEN` e `MAIL_USERNAME` (endereço Gmail autenticado). `GMAIL_SENDER` é opcional; use apenas o endereço autenticado ou um alias autorizado no Gmail.
+- No Google Cloud, habilite a Gmail API, configure o consentimento OAuth e autorize o escopo `https://www.googleapis.com/auth/gmail.send` para obter um refresh token. Mantenha ID, segredo e token somente nas variáveis de ambiente do servidor; nunca os coloque no frontend ou no Git.
+- O fluxo de produção não usa `MAIL_PASSWORD`, `RESEND_API_KEY` ou `MAIL_FROM`.
+
 ## Arquitetura
 
 ```
