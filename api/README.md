@@ -72,6 +72,7 @@ Arquivos enviados (CRLV, comprovantes, fotos e B.O.) ficam em `uploads/`, fora d
 
 ### Meu carro
 - Cadastro manual: `POST /veiculos`, incluindo o `chassi` (opcional; exatamente 17 caracteres quando informado).
+- Exclusão: `DELETE /veiculos/<id>` remove o veículo do usuário autenticado e seus registros relacionados (manutenções, pneus, sinistros, abastecimentos e leituras de quilometragem). A interface pede confirmação antes da exclusão.
 - Upload do CRLV: `POST /veiculos/<id>/crlv` (multipart, campo `arquivo`); salva o arquivo sem tentar ler seus dados e informa `tem_crlv` na resposta do veículo. A rota exige autenticação e o veículo precisa pertencer ao usuário.
 - A leitura por OCR não está implementada. `POST /veiculos/ocr-crlv` permanece como rota legada que responde `501`; a interface usa somente o upload.
 - Limite por plano: aplicado automaticamente em `veiculo_criar` (retorna `403` se estourar).

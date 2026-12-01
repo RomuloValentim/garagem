@@ -46,12 +46,28 @@ boot(async()=>{
  }
  // tabela com todos os veículos do usuário
  const tb=$('#veiculos tbody');
- // uma linha por veículo, com botões Selecionar e Editar
- if(list.length){tb.innerHTML=list.map(v=>`<tr><td data-label="Veículo">${esc(vname(v))}</td><td data-label="Placa">${esc(v.placa)}</td><td data-label="Km atual">${num(v.km_atual)}</td><td data-label="">${String(v.id)===vid()?'Selecionado':`<span class="button secondary" data-sel="${v.id}">Selecionar</span>`} <span class="button secondary" data-ed="${v.id}">Editar</span></td></tr>`).join('')}
- // clique nos botões da tabela: selecionar troca o carro ativo, editar abre o formulário
- tb.onclick=e=>{const s=e.target.dataset.sel,d=e.target.dataset.ed;
-  if(s){localStorage.setItem('veiculoId',s);location.reload()}
-  if(d)abrir(list.find(v=>String(v.id)===d))};
+ // uma linha por veículo, com ações para selecionar, editar e excluir
+ if(list.length){tb.innerHTML=list.map(v=>`<tr><td data-label="Veículo">${esc(vname(v))}</td><td data-label="Placa">${esc(v.placa)}</td><td data-label="Km atual">${num(v.km_atual)}</td><td data-label="Ações">${String(v.id)===vid()?'Selecionado':`<button type="button" class="button secondary" data-sel="${v.id}">Selecionar</button>`} <button type="button" class="button secondary" data-ed="${v.id}">Editar</button> <button type="button" class="button danger" data-del="${v.id}">Excluir</button></td></tr>`).join('')}
+ // ações da tabela: selecionar, editar ou excluir um veículo
+ tb.onclick=async e=>{
+  const btn=e.target.closest('[data-sel],[data-ed],[data-del]');if(!btn)return;
+  const s=btn.dataset.sel,d=btn.dataset.ed,id=btn.dataset.del;
+  if(s){localStorage.setItem('veiculoId',s);location.reload();return}
+  if(d){abrir(list.find(v=>String(v.id)===d));return}
+  if(id){
+   const v=list.find(item=>String(item.id)===id);if(!v)return;
+   if(!confirm(`Excluir ${vname(v)} (${v.placa})? Todos os registros associados — manutenções, abastecimentos, pneus, quilometragem e sinistros — também serão excluídos. Esta ação não pode ser desfeita.`))return;
+   try{
+    await api(`/veiculos/${id}`,{method:'DELETE'});
+    if(String(vid())===id){
+     const proximo=list.find(item=>String(item.id)!==id);
+     if(proximo)localStorage.setItem('veiculoId',proximo.id);
+     else localStorage.removeItem('veiculoId');
+    }
+    location.reload();
+   }catch(error){console.error('Falha ao excluir veículo',error)}
+  }
+ };
  // botão de adicionar veículo
  $('.card-head .button').onclick=adicionar;
  // ?novo=1 na URL abre o formulário sozinho (usado no primeiro acesso)
