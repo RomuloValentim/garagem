@@ -24,7 +24,7 @@ PLANOS_INFO = [
         "id": "basico",
         "nome": "Básico",
         "limite_veiculos": 2,
-        "recursos": ["Cadastro com OCR do CRLV", "Alertas de óleo e correia", "Histórico de manutenções"],
+        "recursos": ["Cadastro de veículos", "Alertas de óleo e correia", "Histórico de manutenções"],
     },
     {
         "id": "plus",
