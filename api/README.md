@@ -1,17 +1,23 @@
-# API — Painel do Motorista (gestão de veículos)
+# API — garagem.
 
 ## Instalação
 
+Execute os comandos dentro da pasta `api`:
+
 ```bash
-python3 -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env
+python -m venv venv
+```
+
+Ative o ambiente virtual antes de instalar dependências: `source venv/bin/activate` no Linux/macOS ou `.\venv\Scripts\Activate.ps1` no Windows PowerShell. Crie o arquivo de configuração copiando `.env.example` para `.env` (`cp .env.example .env` no Linux/macOS ou `Copy-Item .env.example .env` no PowerShell).
+
+```bash
+python -m pip install -r requirements.txt
 python app.py
 ```
 
-Sobe em `http://127.0.0.1:5000` com SQLite (arquivo `api/dev.db`, criado sozinho na primeira execução). A mesma porta entrega o front-end: abra `http://127.0.0.1:5000`. Em dev, e-mails não são enviados de
-verdade — o link/token aparece no log do servidor.
+A API inicia em `http://127.0.0.1:5000`. Sem `DATABASE_URL`, usa SQLite em `api/dev.db`; com `DATABASE_URL`, aceita PostgreSQL. Em desenvolvimento, o Flask também serve os arquivos de `Frontend-Painel`, então abra `http://127.0.0.1:5000`. Em produção, frontend e API são serviços separados.
+
+Copie `.env.example` para `.env` e preencha as configurações necessárias. Não coloque credenciais no frontend nem as envie ao Git. Em desenvolvimento, se o e-mail não estiver configurado, o link/token de confirmação ou recuperação aparece no log da API.
 
 ## Envio de e-mail com Gmail
 
@@ -35,6 +41,10 @@ Se o **Root Directory** ficar vazio (raiz do repositório), use:
 
 O comando `gunicorn` inicia o servidor e deve ficar em **Start Command**, não em **Build Command**.
 
+Em produção, configure pelo menos `ENV=production`, `DATABASE_URL`, `JWT_SECRET_KEY`, `KEY_API`, `APP_URL`, `FRONTEND_URL` e `CORS_ORIGINS`. Mantenha os segredos nas variáveis do serviço, nunca no repositório.
+
+Uploads são gravados no diretório `api/uploads` (configurado como `UPLOAD_FOLDER`); o banco guarda apenas o caminho. Para preservar arquivos quando a instância for substituída ou redeployada, configure um Persistent Disk no Render montado no caminho efetivo de `UPLOAD_FOLDER`. Sem armazenamento persistente, os arquivos podem ser perdidos mesmo que os registros no banco permaneçam.
+
 ## Arquitetura
 
 ```
@@ -44,12 +54,12 @@ validators/   -> valida formato/tipo dos dados.
 services/     -> regra de negócio, acesso ao banco.
 database/     -> models (Usuario, Veiculo, Pneu, Sinistro, SinistroFoto, Manutencao).
 utils/        -> hash, token, e-mail, upload de arquivo.
-pagamentos/   -> STUB -- ponto único onde a integração de pagamento vai entrar.
-ocr/          -> STUB -- ponto único onde a extração do CRLV vai entrar.
+pagamentos/   -> fallback de pagamento simulado, usado sem ASAAS_API_KEY.
+services/asaas_service.py -> cobrança real via Asaas, quando configurada.
+ocr/          -> stub legado; a interface não oferece leitura automática do CRLV.
 ```
 
-Arquivos enviados (comprovantes, fotos, B.O.) ficam em `uploads/`, fora do banco
-— o banco só guarda o caminho relativo.
+Arquivos enviados (CRLV, comprovantes, fotos e B.O.) ficam em `uploads/`, fora do banco — o banco só guarda o caminho relativo. A API aceita PDF/JPG/JPEG/PNG e limita uploads a 10 MB.
 
 ---
 
@@ -62,8 +72,8 @@ Arquivos enviados (comprovantes, fotos, B.O.) ficam em `uploads/`, fora do banco
 
 ### Meu carro
 - Cadastro manual: `POST /veiculos`, incluindo o `chassi` (opcional; exatamente 17 caracteres quando informado).
-- Upload do CRLV: `POST /veiculos/<id>/crlv` (multipart, campo `arquivo`); salva o arquivo sem tentar ler seus dados e informa `tem_crlv` na resposta do veículo.
-- A rota `POST /veiculos/ocr-crlv` continua como stub legado, mas não é usada pela interface.
+- Upload do CRLV: `POST /veiculos/<id>/crlv` (multipart, campo `arquivo`); salva o arquivo sem tentar ler seus dados e informa `tem_crlv` na resposta do veículo. A rota exige autenticação e o veículo precisa pertencer ao usuário.
+- A leitura por OCR não está implementada. `POST /veiculos/ocr-crlv` permanece como rota legada que responde `501`; a interface usa somente o upload.
 - Limite por plano: aplicado automaticamente em `veiculo_criar` (retorna `403` se estourar).
 
 ### Manutenções
@@ -101,39 +111,31 @@ Arquivos enviados (comprovantes, fotos, B.O.) ficam em `uploads/`, fora do banco
 
 ### Planos
 - `usuario.plano` é uma string: `free`, `basico`, `plus` ou `premium`.
-- **Trial de 1 mês**: todo cadastro nasce com `plano="free"`. Depois de 30 dias, `GET /planos/status` retorna `trial_expirado: true`, e qualquer criação (veículo, manutenção) passa a devolver `402`.
-- `free` = 1 veículo. `basico` = 2. `plus` = 5. `premium` = ilimitado. (Preços de básico/plus/premium ainda não definidos — só o `free` tem preço certo: R$ 0.)
-- `POST /planos/upgrade` com `{"plano": "plus"}` troca o plano na hora — **stub de pagamento**, não cobra nada de verdade ainda.
+- Limites cadastrados: `free` = 1 veículo; `basico` = 2; `plus` = 5; `premium` = ilimitado. O backend aplica esses limites ao criar veículos.
+- Todo usuário começa em `free`, com período de 30 dias. Quando expira, o status informa `trial_expirado: true`; a criação de veículos e manutenções e o uso do chatbot são bloqueados com `402`. Isso não equivale a um bloqueio geral de todas as leituras e gravações.
+- Os cards exibem recursos informativos, não permissões completas. Atualmente, só o limite de veículos é aplicado por plano; os endpoints de relatório e notificação não fazem controle de acesso por nível.
+- O relatório da API retorna dados em JSON; não foi encontrada geração de PDF. As notificações implementadas são alertas no painel e lembrete semanal por Web Push; lembretes de manutenção por e-mail/WhatsApp, gestão de vários motoristas e suporte prioritário não têm implementação correspondente identificada no código.
+- Preços pagos são configuráveis pelo Admin. Se estiverem zerados ou não definidos, a tela mostra “A definir”.
 
-## Pagamento (`pagamentos/`)
-Só existe `gateway_stub.py`, com uma função `processar_pagamento(usuario, plano_id)` que
-sempre aprova sem cobrar. Quando vocês decidirem o gateway (Stripe, Mercado Pago, Pix)
-e o que muda em cada plano, essa é a única função que precisa ser reescrita — o resto
-do sistema já chama ela do jeito certo.
+## Pagamentos (Asaas)
 
-## OCR do CRLV (`ocr/`)
-Só existe `crlv_stub.py`, que levanta um erro dizendo "ainda não implementado".
-A rota `POST /veiculos/ocr-crlv` devolve `501` e não é usada pelo painel. A tela
-"Meu carro" apenas envia o arquivo do CRLV para `POST /veiculos/<id>/crlv`.
+- A integração com Asaas está implementada, mas só é ativada quando `ASAAS_API_KEY` está configurada.
+- Com Asaas ativo, `POST /planos/upgrade` cria uma cobrança e devolve `pagamento_url`; o plano só é alterado após confirmação por webhook.
+- Sem `ASAAS_API_KEY`, o upgrade usa `pagamentos/gateway_stub.py`, que aprova a troca de plano sem cobrar. Esse modo é apenas para desenvolvimento/testes e não deve ser tratado como pagamento real.
+- `ASAAS_AMBIENTE` aceita `sandbox` (padrão) ou `producao`. Configure também `ASAAS_WEBHOOK_TOKEN` e cadastre no Asaas o endereço `https://SUA-API/pagamentos/asaas/webhook`, com os eventos de cobrança pertinentes.
+- `POST /pagamentos/asaas/cobranca` cria uma cobrança para o usuário autenticado. `POST /pagamentos/asaas/webhook` recebe eventos e valida o header `asaas-access-token`. `GET /pagamentos/meus` lista as cobranças do usuário.
 
----
+## Testes automatizados
 
-## O que já foi testado com curl de verdade
-
-- Cadastro, confirmação de e-mail, login, esqueci/resetar senha, expiração de JWT
-- Plano free (1 veículo) → bloqueio no 2º veículo → upgrade libera
-- Trial expirado (simulado) → bloqueia criação de manutenção com `402` → upgrade libera na hora
-- Manutenção de óleo/correia/alinhamento/pneus atualizando o veículo automaticamente
-- `garantia_dias` sendo salvo (com valor) e null (sem garantia)
-- Upload e download real de: comprovante de IPVA, foto de sinistro (múltiplas), B.O.
-- Bloqueio de extensão de arquivo inválida (`.exe` → 400)
-- Isolamento entre usuários, inclusive pra arquivos (outro usuário não baixa arquivo alheio → 404)
-- Relatório com total, custo por km e gráfico por mês, com filtro de data
+- Execute a suíte com `python -m unittest discover -s tests -v`, a partir da pasta `api`.
+- Os testes existentes cobrem fluxos de autenticação, chat, upload de CRLV, configuração do banco, e-mail e manutenção retroativa.
+- Esses testes não substituem a validação de integrações externas (Gmail, Asaas, Gemini) nem uma verificação completa do deploy de produção.
 
 ## Notificações
 - `GET /notificacoes` — alertas calculados a partir de manutenções programadas e vencimentos de impostos cadastrados.
 - As trocas de óleo, correia dentada e pneus só geram alertas quando há registro com periodicidade em km.
-- Para receber o lembrete de hodômetro mesmo com o app fechado, configure VAPID no `api/.env`:
+- O lembrete semanal de hodômetro é enviado por Web Push, às segundas-feiras às 08:00 no fuso cadastrado pelo navegador. Não há integração de lembretes de manutenção por WhatsApp; o envio de e-mail existente é usado para confirmação de conta e recuperação de senha.
+- Para habilitar Web Push, configure VAPID no `api/.env`:
 
 ```dotenv
 VAPID_PUBLIC_KEY=<chave pública VAPID>
@@ -147,18 +149,12 @@ Com `api` como diretório atual, gere o par com `vapid --gen`; obtenha a chave p
 
 As alterações do esquema são aditivas e executadas na inicialização; os registros existentes não são apagados. Manutenções podem ter data e quilometragem anteriores, sem reduzir o hodômetro atual. O histórico de abastecimentos e leituras é persistido por veículo.
 
-## O que ainda falta
+## Recursos não implementados ou não limitados por plano
 
-- OCR de verdade (hoje é stub)
-- Pagamento de verdade (hoje é stub, sem cobrança)
-- Preços definitivos de básico/plus/premium
-
-
-## Pagamentos (Asaas)
-- `POST /pagamentos/asaas/cobranca` (logado): cria a cobrança do plano e devolve `pagamento_url`.
-- `POST /pagamentos/asaas/webhook` (público): o Asaas avisa o pagamento; o servidor confere o header `asaas-access-token` e muda o plano.
-- `GET /pagamentos/meus`: pagamentos do usuário.
-- No painel do Asaas, cadastre o webhook apontando para `https://SUA-API/pagamentos/asaas/webhook`, com o mesmo token do `ASAAS_WEBHOOK_TOKEN`, e marque os eventos de cobrança (PAYMENT_CONFIRMED, PAYMENT_RECEIVED, PAYMENT_OVERDUE, PAYMENT_REFUNDED).
+- OCR do CRLV: não implementado; o usuário pode anexar o arquivo sem leitura automática.
+- Exportação PDF, lembretes de manutenção por e-mail/WhatsApp, gestão de vários motoristas e suporte prioritário não têm implementação correspondente identificada no código atual.
+- Os recursos descritos nos cards de planos, além do limite de veículos, não são aplicados como permissões por nível de assinatura.
+- Pagamentos reais dependem da configuração do Asaas, de preços definidos e do webhook. Sem `ASAAS_API_KEY`, o sistema usa o fallback simulado descrito acima.
 
 ## Admin
 - `GET /admin/painel` e `PUT /admin/configuracoes`: só para e-mails listados em `ADMIN_EMAILS`. Tela: `Frontend-Painel/html/admin.html`.
