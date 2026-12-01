@@ -7,7 +7,6 @@
 // Configuração vem do js/config.js. Se esse arquivo não carregar, uso um valor padrão pra não quebrar.
 // CONECTAR = false  ->  as telas funcionam só "de mentira", sem mandar nada pra API.
 const CFG = window.GARAGEM_CFG || { API: 'http://127.0.0.1:5000', CONECTAR: true };
-const R = { ocr: '/veiculos/ocr-crlv' };   // rota do OCR do CRLV (hoje é só um stub no backend)
 const App = { veiculos: [] };              // guarda a lista de veículos do usuário depois que carrega
 
 /* ---------- atalhos pequenos que eu uso em todo lugar ---------- */

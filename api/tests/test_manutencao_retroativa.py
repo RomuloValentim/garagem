@@ -145,6 +145,7 @@ class MigrationTests(unittest.TestCase):
             manutencao_cols = {row["name"] for row in inspect(db.engine).get_columns("manutencoes")}
             self.assertIn("chassi", veiculo_cols)
             self.assertIn("ipva_vencimento", veiculo_cols)
+            self.assertIn("crlv_arquivo_path", veiculo_cols)
             self.assertIn("periodicidade_km", manutencao_cols)
             db.session.remove()
             db.engine.dispose()

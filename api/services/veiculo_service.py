@@ -245,8 +245,27 @@ def _veiculo_para_json(veiculo):
             "vencimento": veiculo.licenciamento_vencimento.isoformat() if veiculo.licenciamento_vencimento else None,
             "tem_comprovante": bool(veiculo.licenciamento_comprovante_path),
         },
+        "tem_crlv": bool(veiculo.crlv_arquivo_path),
         "data_cadastro": veiculo.data_cadastro.isoformat() if veiculo.data_cadastro else None,
     }
+
+
+# guarda o CRLV enviado, sem tentar ler ou alterar os dados do veículo
+def veiculo_upload_crlv(veiculo_id, arquivo):
+    usuario_id = int(get_jwt_identity())
+    veiculo = _buscar_veiculo(veiculo_id, usuario_id)
+    if not veiculo:
+        return {"error": "Veículo não encontrado"}, 404
+
+    try:
+        caminho = salvar_arquivo(arquivo, subpasta=f"crlv/{veiculo_id}")
+    except ValueError as e:
+        return {"error": str(e)}, 400
+
+    veiculo.crlv_arquivo_path = caminho
+    db.session.commit()
+
+    return {"msg": "CRLV enviado!", "veiculo": _veiculo_para_json(veiculo)}, 201
 
 
 # guarda o comprovante do IPVA/licenciamento na pasta uploads e salva o caminho no banco

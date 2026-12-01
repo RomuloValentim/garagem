@@ -11,6 +11,7 @@ from controllers import (
     veiculo_atualizar,
     veiculo_atualizar_impostos_dados,
     veiculo_remover,
+    veiculo_enviar_crlv,
     veiculo_enviar_comprovante,
     veiculo_buscar_comprovante_caminho,
     pneus_lista,
@@ -81,6 +82,15 @@ def atualizar_veiculo(veiculo_id):
 @jwt_required()
 def remover_veiculo(veiculo_id):
     resposta, status = veiculo_remover(veiculo_id)
+    return jsonify(resposta), status
+
+
+# POST: envia o CRLV sem fazer leitura automática
+@veiculo_bp.route("/<int:veiculo_id>/crlv", methods=["POST"])
+@jwt_required()
+def enviar_crlv(veiculo_id):
+    arquivo = request.files.get("arquivo")
+    resposta, status = veiculo_enviar_crlv(veiculo_id, arquivo)
     return jsonify(resposta), status
 
 

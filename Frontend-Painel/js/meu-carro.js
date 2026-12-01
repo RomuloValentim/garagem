@@ -27,6 +27,23 @@ boot(async()=>{
  const list=App.veiculos,cur=list.find(v=>String(v.id)===vid());
  // preenche o card de documentos com os dados do veículo selecionado
  if(cur){[cur.placa,cur.renavam,cur.chassi||'—',`${cur.marca||''} ${cur.modelo||''}`,cur.ano_modelo,cur.cor].forEach((x,i)=>$$('.doc-grid p')[i].textContent=x??'—')}
+ // o CRLV fica anexado ao veículo, sem passar por leitura automática
+ const arquivoCrlv=$('#arquivoCrlv'),statusCrlv=$('#statusCrlv');
+ if(!cur){arquivoCrlv.disabled=true;statusCrlv.textContent='Cadastre um veículo antes de anexar o CRLV.'}
+ else{
+  statusCrlv.textContent=cur.tem_crlv?'Já existe um CRLV anexado. Selecione outro arquivo para substituir.':'Selecione um arquivo para enviar.';
+  arquivoCrlv.onchange=async()=>{
+   const f=arquivoCrlv.files?.[0];if(!f)return;
+   if(f.size>10*1024*1024){toast('O arquivo deve ter no máximo 10 MB',1);statusCrlv.textContent='O arquivo ultrapassa o limite de 10 MB.';arquivoCrlv.value='';return}
+   arquivoCrlv.disabled=true;statusCrlv.textContent='Enviando arquivo...';
+   try{
+    const r=await upload(`/veiculos/${cur.id}/crlv`,f);
+    if(r){cur.tem_crlv=true;statusCrlv.textContent=`CRLV enviado: ${f.name}`;toast('CRLV enviado')}
+    else statusCrlv.textContent='O upload não está disponível neste modo.';
+   }catch(_){statusCrlv.textContent=cur.tem_crlv?'Falha no envio. O CRLV anterior foi mantido.':'Não foi possível enviar o CRLV.'}
+   finally{arquivoCrlv.disabled=false;arquivoCrlv.value=''}
+  };
+ }
  // tabela com todos os veículos do usuário
  const tb=$('#veiculos tbody');
  // uma linha por veículo, com botões Selecionar e Editar
@@ -37,10 +54,6 @@ boot(async()=>{
   if(d)abrir(list.find(v=>String(v.id)===d))};
  // botão de adicionar veículo
  $('.card-head .button').onclick=adicionar;
- // envio do CRLV pra leitura automática. Como o OCR é stub (501), caio no cadastro manual
- $('.upload-box').onclick=()=>pickFile('.pdf,.jpg,.jpeg,.png',async f=>{
-  try{const r=await upload(R.ocr,f);if(r)toast('CRLV enviado')}
-  catch(e){if(e.status===501){toast('Extração automática ainda não disponível, preencha manualmente',1);abrir()}}});
  // ?novo=1 na URL abre o formulário sozinho (usado no primeiro acesso)
  if(/novo=1/.test(location.search))abrir();
 });

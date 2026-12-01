@@ -62,7 +62,8 @@ Arquivos enviados (comprovantes, fotos, B.O.) ficam em `uploads/`, fora do banco
 
 ### Meu carro
 - Cadastro manual: `POST /veiculos`, incluindo o `chassi` (opcional; exatamente 17 caracteres quando informado).
-- OCR do CRLV: `POST /veiculos/ocr-crlv` (multipart) — **stub**, devolve `501` explicando que ainda não está pronto. O front deve cair pro formulário manual nesse caso.
+- Upload do CRLV: `POST /veiculos/<id>/crlv` (multipart, campo `arquivo`); salva o arquivo sem tentar ler seus dados e informa `tem_crlv` na resposta do veículo.
+- A rota `POST /veiculos/ocr-crlv` continua como stub legado, mas não é usada pela interface.
 - Limite por plano: aplicado automaticamente em `veiculo_criar` (retorna `403` se estourar).
 
 ### Manutenções
@@ -112,8 +113,8 @@ do sistema já chama ela do jeito certo.
 
 ## OCR do CRLV (`ocr/`)
 Só existe `crlv_stub.py`, que levanta um erro dizendo "ainda não implementado".
-A rota `POST /veiculos/ocr-crlv` já existe e devolve `501` — é só trocar o
-conteúdo de `extrair_dados_crlv()` quando integrarem um serviço de OCR de verdade.
+A rota `POST /veiculos/ocr-crlv` devolve `501` e não é usada pelo painel. A tela
+"Meu carro" apenas envia o arquivo do CRLV para `POST /veiculos/<id>/crlv`.
 
 ---
 

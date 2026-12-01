@@ -6,6 +6,7 @@ from services import (
     veiculo_atualizar_dados,
     veiculo_atualizar_impostos,
     veiculo_deletar,
+    veiculo_upload_crlv,
     veiculo_upload_comprovante,
     veiculo_comprovante_caminho,
 )
@@ -56,6 +57,13 @@ def veiculo_atualizar_impostos_dados(veiculo_id, dados):
 # remove o veículo
 def veiculo_remover(veiculo_id):
     return veiculo_deletar(veiculo_id)
+
+
+# precisa ter vindo um arquivo antes de salvar o CRLV
+def veiculo_enviar_crlv(veiculo_id, arquivo):
+    if not arquivo:
+        return {"error": "Nenhum arquivo enviado"}, 400
+    return veiculo_upload_crlv(veiculo_id, arquivo)
 
 
 # precisa ter vindo um arquivo na requisição

@@ -13,6 +13,7 @@ from .veiculo_controller import (
     veiculo_atualizar,
     veiculo_atualizar_impostos_dados,
     veiculo_remover,
+    veiculo_enviar_crlv,
     veiculo_enviar_comprovante,
     veiculo_buscar_comprovante_caminho,
 )

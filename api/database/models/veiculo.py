@@ -53,6 +53,7 @@ class Veiculo(db.Model):
     licenciamento_valor = db.Column(db.Numeric(10, 2), nullable=True)
     licenciamento_vencimento = db.Column(db.Date, nullable=True)
     licenciamento_comprovante_path = db.Column(db.String(255), nullable=True)
+    crlv_arquivo_path = db.Column(db.String(255), nullable=True)
 
     data_cadastro = db.Column(db.DateTime, default=datetime.utcnow)
     data_ultima_atualizacao = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

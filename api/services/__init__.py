@@ -14,6 +14,7 @@ from .veiculo_service import (
     veiculo_atualizar_dados,
     veiculo_atualizar_impostos,
     veiculo_deletar,
+    veiculo_upload_crlv,
     veiculo_upload_comprovante,
     veiculo_comprovante_caminho,
 )

@@ -8,6 +8,7 @@ COLUNAS_ADITIVAS = {
         "chassi": "VARCHAR(17)",
         "ipva_vencimento": "DATE",
         "licenciamento_vencimento": "DATE",
+        "crlv_arquivo_path": "VARCHAR(255)",
     },
     "manutencoes": {
         "programada_tipo": "VARCHAR(20)",
