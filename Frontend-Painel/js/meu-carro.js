@@ -46,8 +46,8 @@ boot(async()=>{
  }
  // tabela com todos os veículos do usuário
  const tb=$('#veiculos tbody');
- // uma linha por veículo, com ações para selecionar, editar e excluir
- if(list.length){tb.innerHTML=list.map(v=>`<tr><td data-label="Veículo">${esc(vname(v))}</td><td data-label="Placa">${esc(v.placa)}</td><td data-label="Km atual">${num(v.km_atual)}</td><td data-label="Ações">${String(v.id)===vid()?'Selecionado':`<button type="button" class="button secondary" data-sel="${v.id}">Selecionar</button>`} <button type="button" class="button secondary" data-ed="${v.id}">Editar</button> <button type="button" class="button danger" data-del="${v.id}">Excluir</button></td></tr>`).join('')}
+ // uma linha por veículo, com ações alinhadas para selecionar, editar e excluir
+ if(list.length){tb.innerHTML=list.map(v=>`<tr><td data-label="Veículo">${esc(vname(v))}</td><td data-label="Placa">${esc(v.placa)}</td><td data-label="Km atual">${num(v.km_atual)}</td><td data-label="Ações"><div class="vehicle-actions"><span class="vehicle-action-slot">${String(v.id)===vid()?'<span class="badge badge-teal vehicle-current">Selecionado</span>':`<button type="button" class="button secondary" data-sel="${v.id}">Selecionar</button>`}</span><button type="button" class="button secondary" data-ed="${v.id}">Editar</button><button type="button" class="button danger" data-del="${v.id}">Excluir</button></div></td></tr>`).join('')}
  // ações da tabela: selecionar, editar ou excluir um veículo
  tb.onclick=async e=>{
   const btn=e.target.closest('[data-sel],[data-ed],[data-del]');if(!btn)return;

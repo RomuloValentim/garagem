@@ -1,5 +1,18 @@
 /* Tela: Meu carro */
 .upload-box{min-height:62px;background:#fcfbf8}.page>.card .table{min-width:460px}
 .button.danger{background:#b42318;color:#fff}.button.danger:hover{background:#8f1d15}
+.page>.card .table th:last-child{text-align:right}
 .page>.card .table td[data-label="Ações"]{white-space:nowrap}
-@media(max-width:760px){.page>.card .table{min-width:0}}
+.vehicle-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.vehicle-action-slot{display:flex;align-items:center;justify-content:center;width:116px;flex:0 0 116px}
+.vehicle-actions>.button{width:84px;padding:9px 8px;text-align:center;box-sizing:border-box}
+.vehicle-action-slot>.button,.vehicle-current{width:100%;box-sizing:border-box;text-align:center}
+.vehicle-current{padding:9px 8px}
+@media(max-width:760px){
+ .page>.card .table{min-width:0}
+ .page>.card .table td[data-label="Ações"]{display:block;white-space:normal}
+ .page>.card .table td[data-label="Ações"]::before{display:block;margin-bottom:8px}
+ .vehicle-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .vehicle-action-slot{width:auto;min-width:0}
+ .vehicle-actions>.button,.vehicle-action-slot>.button,.vehicle-current{width:100%;min-width:0;padding:8px 4px}
+}
